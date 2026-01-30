@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bespoke modern woodworking furniture crafted with timeless quality and sustainable practices">
+  <meta name="theme-color" content="#1c120d">
+  <title>Forge & Grain · Modern Woodworking</title>
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Design Tokens */
+      --color-bg-deep: #0a0502;
+      --color-bg-rich: #1c120d;
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #afa69c;
+      --color-accent-gold: #e0a82e;
+      --color-accent-gold-light: #f3c868;
+      
+      /* Spacing Scale */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2rem;
+      --space-xl: 3rem;
+      --space-2xl: 4rem;
+      
+      /* Typography Scale */
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.25rem;
+      --font-size-2xl: 1.5rem;
+      --font-size-3xl: 2rem;
+      --font-size-4xl: 3rem;
+      
+      /* Effects */
+      --glass-bg: color-mix(in srgb, var(--color-bg-rich) 60%, transparent);
+      --glass-border: color-mix(in srgb, var(--color-text-secondary) 15%, transparent);
+      --section-gap: 1200px;
+      
+      /* Animation */
+      --transition-fast: 150ms;
+      --transition-base: 300ms;
+      --transition-slow: 400ms;
+      --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* CSS Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--color-text-secondary);
+      background: radial-gradient(ellipse at top center, var(--color-bg-rich) 0%, var(--color-bg-deep) 80%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transform-style: preserve-3d;
+    }
+
+    /* Focus Styles for Accessibility */
+    *:focus-visible {
+      outline: 2px solid var(--color-accent-gold);
+      outline-offset: 2px;
+    }
+
+    /* Skip Link for Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-accent-gold);
+      color: var(--color-bg-deep);
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Fraunces", serif;
+      color: var(--color-text-primary);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* WebGL Canvas */
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Header & Navigation */
+    .header {
+      position: sticky;
+      top: var(--space-md);
+      z-index: 50;
+      padding: 0 var(--space-md);
+      pointer-events: none;
+    }
+
+    .nav-container {
+      perspective: 1200px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      pointer-events: auto;
+    }
+
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      transform: translateZ(20px);
+      color: var(--color-text-primary);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transform-style: preserve-3d;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 12px;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: var(--font-size-sm);
+      transition: all var(--transition-base) var(--ease-smooth);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--color-text-primary);
+      background: color-mix(in srgb, var(--color-accent-gold) 15%, transparent);
+      transform: translateZ(20px);
+    }
+
+    /* Main Content Structure */
+    .main-content {
+      transform-style: preserve-3d;
+    }
+
+    .panel {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(3rem, 15vh, 7.5rem) var(--space-md);
+      position: relative;
+      transform: translateZ(0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .panel > * {
+      pointer-events: auto;
+    }
+
+    /* Progressive Z-depth */
+    #home { transform: translateZ(0); }
+    #about { transform: translateZ(calc(var(--section-gap) * -1)); }
+    #process { transform: translateZ(calc(var(--section-gap) * -2)); }
+    #shop { transform: translateZ(calc(var(--section-gap) * -3)); }
+    #contact { transform: translateZ(calc(var(--section-gap) * -4)); }
+
+    /* Layout Components */
+    .content-wrap {
+      max-width: 1100px;
+      width: 100%;
+      position: relative;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+      gap: clamp(2rem, 5vw, 3.75rem);
+      align-items: center;
+    }
+
+    .split-layout.reverse {
+      direction: rtl;
+    }
+
+    .split-layout.reverse > * {
+      direction: ltr;
+    }
+
+    .floating-block {
+      aspect-ratio: 4/5;
+      min-height: 300px;
+      background: linear-gradient(45deg, var(--glass-bg), color-mix(in srgb, var(--color-accent-gold) 10%, transparent));
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+    }
+
+    /* Typography Components */
+    .display {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      line-height: 1.05;
+      margin-bottom: var(--space-md);
+      letter-spacing: -1px;
+      background: linear-gradient(to bottom right, var(--color-text-primary), var(--color-accent-gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      will-change: transform;
+    }
+
+    .lead {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      max-width: 600px;
+      margin-bottom: var(--space-lg);
+      will-change: transform;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: var(--space-md);
+      will-change: transform;
+    }
+
+    .section-text {
+      font-size: var(--font-size-lg);
+      max-width: 500px;
+    }
+
+    /* Buttons */
+    .cta {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      padding: 0.75rem var(--space-md);
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: var(--font-size-base);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      font-family: "Fraunces", serif;
+      transition: transform var(--transition-base) var(--ease-bounce), 
+                  box-shadow var(--transition-base) ease,
+                  background var(--transition-base) ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-gold-light));
+      color: var(--color-bg-deep);
+      box-shadow: 0 4px 20px color-mix(in srgb, var(--color-accent-gold) 30%, transparent);
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn-primary:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px color-mix(in srgb, var(--color-accent-gold) 50%, transparent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-text-primary);
+      box-shadow: inset 0 0 0 1px var(--glass-border);
+    }
+
+    .btn-outline:hover:not(:disabled),
+    .btn-outline:focus-visible {
+      transform: translateY(-3px);
+      background: var(--glass-bg);
+      box-shadow: inset 0 0 0 1px var(--color-text-primary);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      gap: var(--space-md);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      margin-top: var(--space-xl);
+    }
+
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: var(--space-sm);
+      transition: all var(--transition-slow) var(--ease-smooth);
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateZ(30px) rotateX(4deg) rotateY(-4deg);
+      border-color: color-mix(in srgb, var(--color-accent-gold) 40%, transparent);
+      box-shadow: -10px 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: var(--space-sm);
+      transform: translateZ(1px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform var(--transition-slow) ease;
+    }
+
+    .card:hover img,
+    .card:focus-within img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin-bottom: var(--space-xs);
+      font-size: var(--font-size-xl);
+    }
+
+    .card p {
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: var(--font-size-lg);
+      color: var(--color-accent-gold);
+    }
+
+    .card .btn {
+      width: 100%;
+      border-radius: 16px;
+      padding: 0.625rem;
+      margin-top: 0.75rem;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100svh;
+      width: min(450px, 90vw);
+      background: color-mix(in srgb, var(--color-bg-deep) 95%, black);
+      border-left: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      transform: translateX(105%);
+      transition: transform var(--transition-slow) var(--ease-smooth);
+      z-index: 80;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .cart-header,
+    .cart-footer {
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header {
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+    }
+
+    .cart-items {
+      padding: var(--space-md);
+      overflow: auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: var(--space-xl);
+      color: var(--color-text-secondary);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .qty {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+      background: var(--glass-bg);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .qty button {
+      padding: 0.25rem 0.625rem;
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+      border-radius: 4px;
+    }
+
+    .qty button:hover {
+      background: color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+    }
+
+    .close-cart {
+      font-size: 1.5rem;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: background var(--transition-fast);
+    }
+
+    .close-cart:hover,
+    .close-cart:focus-visible {
+      background: var(--glass-bg);
+    }
+
+    /* Footer */
+    .footer {
+      padding: var(--space-2xl) var(--space-md);
+      text-align: center;
+      opacity: 0.7;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 6.25rem;
+    }
+
+    /* Utility Classes */
+    .text-center {
+      text-align: center;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Loading State */
+    .loading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0.75rem;
+      }
+
+      .nav-link {
+        padding: var(--space-xs) 0.625rem;
+        font-size: 0.85rem;
+      }
+
+      .split-layout.reverse {
+        direction: ltr;
+      }
+
+      .floating-block {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- WebGL Background -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="nav-container" id="navWrap">
+      <div class="brand" aria-label="Forge and Grain">Forge & Grain</div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list" id="navList" role="list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">Craft</a></li>
+          <li><a href="#process" class="nav-link">Process</a></li>
+          <li><a href="#shop" class="nav-link">Shop</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li>
+            <a href="#cart" class="nav-link" aria-label="View shopping cart">
+              Cart (<span id="cart-count" aria-live="polite">0</span>)
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" class="main-content">
+    
+    <!-- Hero Section -->
+    <section id="home" class="panel" aria-labelledby="hero-title">
+      <div class="content-wrap text-center">
+        <div data-gsap-depth="0.2">
+          <h1 id="hero-title" class="display">Elevate Your Space.</h1>
+          <p class="lead">Bespoke woodworking that blends modern design with timeless, tactile craftsmanship. This is a web template to edit seamlessly how you wish according to your 
+            needs.
+          </p>
+          <div class="cta" style="justify-content: center;">
+            <a href="#shop" class="btn btn-primary">Explore Collection</a>
+            <a href="#about" class="btn btn-outline">Our Philosophy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="panel" aria-labelledby="about-title">
+      <div class="content-wrap split-layout">
+        <div class="text-block" data-gsap-depth="0.1">
+          <h2 id="about-title" class="section-title">The Art of <br>Modern Craft.</h2>
+          <p class="section-text">We don't just build furniture; we sculpt experiences. Every piece is a dialogue between the raw, organic beauty of timber and the precision of contemporary design.</p>
+        </div>
+        <div class="floating-block" aria-hidden="true" data-gsap-depth="0.3"></div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="panel" aria-labelledby="process-title">
+      <div class="content-wrap split-layout reverse">
+        <div class="text-block" data-gsap-depth="0.1">
+          <h2 id="process-title" class="section-title">From Forest <br>to Form.</h2>
+          <p class="section-text">Our process is transparent and collaborative. From sustainably sourcing unique slabs to the final hand-applied oil finish, you are part of the journey.</p>
+        </div>
+        <div class="floating-block" aria-hidden="true" data-gsap-depth="0.3"></div>
+      </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="panel" style="align-items: flex-start;" aria-labelledby="shop-title">
+      <div class="content-wrap">
+        <h2 id="shop-title" class="section-title" data-gsap-depth="0.1">The Collection</h2>
+        
+        <div class="grid products" data-gsap-depth="0.15" role="list">
+          <article class="card" data-sku="SKU-101" data-price="1250.00" data-title="The Driftwood Console" role="listitem">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/wood1/640/480" alt="Reclaimed oak console table with natural live edge" loading="lazy" width="640" height="480">
+            </div>
+            <h3>The Driftwood Console</h3>
+            <p>Reclaimed oak with a live edge.</p>
+            <div class="price" aria-label="Price">$1,250.00</div>
+            <button class="btn btn-primary add-to-cart" aria-label="Add The Driftwood Console to cart">Add to Cart</button>
+          </article>
+          
+          <article class="card" data-sku="SKU-102" data-price="340.00" data-title="Lumen Accent Lamp" role="listitem">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/lamp2/640/480" alt="Handcrafted walnut accent lamp with warm ambient lighting" loading="lazy" width="640" height="480">
+            </div>
+            <h3>Lumen Accent Lamp</h3>
+            <p>Turned walnut base with a warm glow.</p>
+            <div class="price" aria-label="Price">$340.00</div>
+            <button class="btn btn-primary add-to-cart" aria-label="Add Lumen Accent Lamp to cart">Add to Cart</button>
+          </article>
+          
+          <article class="card" data-sku="SKU-103" data-price="890.00" data-title="Orbit Coffee Table" role="listitem">
+            <div class="card-img-wrap">
+              <img src="https://picsum.photos/seed/table3/640/480" alt="Round solid ash coffee table with modern design" loading="lazy" width="640" height="480">
+            </div>
+            <h3>Orbit Coffee Table</h3>
+            <p>Solid ash round table.</p>
+            <div class="price" aria-label="Price">$890.00</div>
+            <button class="btn btn-primary add-to-cart" aria-label="Add Orbit Coffee Table to cart">Add to Cart</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="panel" aria-labelledby="contact-title">
+      <div class="content-wrap text-center">
+        <div data-gsap-depth="0.1">
+          <h2 id="contact-title" class="section-title">Begin Your Commission.</h2>
+          <p class="lead">Ready to create something unique?</p>
+          <a href="mailto:hello@forgeandgrain.com" class="btn btn-primary">hello@forgeandgrain.com</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cart" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true" role="dialog">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" role="list"></div>
+    <div class="cart-footer">
+      <div class="cart-total" style="font-size: var(--font-size-lg); font-family: 'Fraunces', serif;">
+        Total: <span aria-live="polite">$<span id="cart-total">0.00</span></span>
+      </div>
+      <button class="btn btn-primary checkout">Secure Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <small>&copy; <span id="year"></span> Forge & Grain. Crafted for the modern era.</small>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/three@0.161.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+
+  <script>
+    'use strict';
+
+    // Wait for all libraries to load
+    function waitForLibraries() {
+      return new Promise((resolve) => {
+        const checkLibraries = () => {
+          if (typeof THREE !== 'undefined' && typeof gsap !== 'undefined') {
+            resolve();
+          } else {
+            setTimeout(checkLibraries, 50);
+          }
+        };
+        checkLibraries();
+      });
+    }
+
+    // Configuration
+    const CONFIG = {
+      sectionGap: 1200,
+      scrollMultiplier: 1.5,
+      cartStorageKey: 'forge-grain:cart',
+      animationDuration: {
+        fast: 0.8,
+        normal: 1.0,
+        slow: 1.5
+      }
+    };
+
+    // Utility Functions
+    const utils = {
+      debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      },
+
+      throttle(func, limit) {
+        let inThrottle;
+        return function(...args) {
+          if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+          }
+        };
+      },
+
+      formatPrice(price) {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD'
+        }).format(price);
+      }
+    };
+
+    // 3D Scroll System Module
+    const scrollSystem = (() => {
+      function init() {
+        const panels = gsap.utils.toArray('.panel');
+        const mainContent = document.querySelector('.main-content');
+        
+        if (!mainContent || panels.length === 0) return;
+
+        const sectionGap = CONFIG.sectionGap;
+        const totalDepth = sectionGap * (panels.length - 1);
+        const scrollDistance = window.innerHeight * (panels.length * CONFIG.scrollMultiplier);
+
+        // Create spacer
+        const spacer = document.createElement('div');
+        spacer.style.height = `${scrollDistance}px`;
+        spacer.setAttribute('aria-hidden', 'true');
+        mainContent.parentElement.insertBefore(spacer, mainContent);
+
+        // Pin and animate main content
+        gsap.to(mainContent, {
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: `+=${scrollDistance}`,
+            scrub: 1,
+            pin: mainContent,
+          },
+          z: totalDepth,
+          ease: 'none'
+        });
+
+        // Parallax elements
+        gsap.utils.toArray('[data-gsap-depth]').forEach(el => {
+          const depth = parseFloat(el.getAttribute('data-gsap-depth'));
+          gsap.to(el, {
+            y: () => -window.innerHeight * depth * 2,
+            scrollTrigger: {
+              trigger: 'body',
+              start: 'top top',
+              end: `+=${scrollDistance}`,
+              scrub: 1,
+            },
+            ease: 'none'
+          });
+        });
+
+        setupSmoothNavigation(panels, scrollDistance, sectionGap, totalDepth);
+      }
+
+      function setupSmoothNavigation(panels, scrollDistance, sectionGap, totalDepth) {
+        const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+        
+        navLinks.forEach(anchor => {
+          anchor.addEventListener('click', function(e) {
+            if (this.getAttribute('href') === '#cart') return;
+            
+            e.preventDefault();
+            const targetID = this.getAttribute('href');
+            const targetElem = document.querySelector(targetID);
+            
+            if (targetElem) {
+              const index = panels.indexOf(targetElem);
+              if (index !== -1) {
+                const progress = (index * sectionGap) / totalDepth;
+                const scrollPos = progress * scrollDistance;
+                
+                gsap.to(window, {
+                  scrollTo: scrollPos,
+                  duration: CONFIG.animationDuration.slow,
+                  ease: 'power3.inOut'
+                });
+              }
+            }
+          });
+        });
+      }
+
+      return { init };
+    })();
+
+    // Navigation Tilt Effect Module
+    const navTilt = (() => {
+      const wrap = document.getElementById('navWrap');
+      const list = document.getElementById('navList');
+      let rect = null;
+      let mouseX = 0;
+      let mouseY = 0;
+
+      function init() {
+        if (!wrap || !list) return;
+
+        wrap.addEventListener('mousemove', utils.throttle(handleMouseMove, 16));
+        wrap.addEventListener('mouseleave', handleMouseLeave);
+        
+        gsap.ticker.add(updateTilt);
+      }
+
+      function handleMouseMove(e) {
+        if (!rect) rect = wrap.getBoundingClientRect();
+        mouseX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+        mouseY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+      }
+
+      function handleMouseLeave() {
+        mouseX = 0;
+        mouseY = 0;
+      }
+
+      function updateTilt() {
+        gsap.to(list, {
+          rotationY: mouseX * 8,
+          rotationX: -mouseY * 8,
+          duration: CONFIG.animationDuration.fast,
+          ease: 'power2.out'
+        });
+      }
+
+      function destroy() {
+        gsap.ticker.remove(updateTilt);
+      }
+
+      return { init, destroy };
+    })();
+
+    // Three.js Background Module
+    const backgroundScene = (() => {
+      const canvas = document.getElementById('bg');
+      let scene, camera, renderer, mesh, particles;
+      let animationId;
+
+      function init() {
+        if (!canvas) return;
+
+        // Scene setup
+        scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0a0502, 0.04);
+        
+        camera = new THREE.PerspectiveCamera(
+          60,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          1000
+        );
+        camera.position.z = 10;
+
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0xffffff, 0.2);
+        scene.add(ambient);
+
+        const light1 = new THREE.PointLight(0xe0a82e, 1.5, 50);
+        light1.position.set(5, 5, 5);
+        scene.add(light1);
+
+        const light2 = new THREE.PointLight(0x4a3e36, 1, 50);
+        light2.position.set(-5, -5, 2);
+        scene.add(light2);
+
+        // Wireframe icosahedron
+        const icoGeo = new THREE.IcosahedronGeometry(2.5, 1);
+        const icoMat = new THREE.MeshStandardMaterial({
+          color: 0xe0a82e,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.15,
+          roughness: 0.5,
+          metalness: 0.8
+        });
+        mesh = new THREE.Mesh(icoGeo, icoMat);
+        scene.add(mesh);
+
+        // Particle field
+        const particleGeo = new THREE.BufferGeometry();
+        const particleCount = 600;
+        const posArray = new Float32Array(particleCount * 3);
+        
+        for (let i = 0; i < particleCount * 3; i++) {
+          posArray[i] = (Math.random() - 0.5) * 25;
+        }
+        
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particleMat = new THREE.PointsMaterial({
+          size: 0.08,
+          color: 0xf3c868,
+          transparent: true,
+          opacity: 0.6,
+          blending: THREE.AdditiveBlending
+        });
+        particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+
+        // Mouse parallax
+        setupMouseParallax();
+
+        // Window resize
+        window.addEventListener('resize', utils.debounce(handleResize, 250));
+        handleResize();
+
+        // Start animation
+        animate();
+      }
+
+      function setupMouseParallax() {
+        let mouseX = 0;
+        let mouseY = 0;
+
+        window.addEventListener('mousemove', utils.throttle((e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, 16));
+
+        gsap.ticker.add(() => {
+          gsap.to(camera.position, {
+            x: mouseX * 0.5,
+            y: -mouseY * 0.5,
+            duration: 1,
+            ease: 'power2.out'
+          });
+        });
+      }
+
+      function animate(time = 0) {
+        const t = time * 0.0005;
+
+        mesh.rotation.x = t * 0.2;
+        mesh.rotation.y = t * 0.3;
+        mesh.rotation.z = Math.sin(t * 0.5) * 0.1;
+
+        particles.rotation.y = t * 0.05;
+        particles.position.y = Math.sin(t) * 0.5;
+
+        renderer.render(scene, camera);
+        animationId = requestAnimationFrame(animate);
+      }
+
+      function handleResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      function destroy() {
+        cancelAnimationFrame(animationId);
+        renderer.dispose();
+      }
+
+      return { init, destroy };
+    })();
+
+    // Cart Module
+    const cart = (() => {
+      const cartEl = document.getElementById('cart');
+      const itemsEl = cartEl?.querySelector('.cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const countEl = document.getElementById('cart-count');
+
+      function init() {
+        if (!cartEl) return;
+
+        loadCart();
+        setupEventListeners();
+        render();
+      }
+
+      function loadCart() {
+        try {
+          const data = localStorage.getItem(CONFIG.cartStorageKey);
+          return data ? JSON.parse(data) : [];
+        } catch (error) {
+          console.error('Error loading cart:', error);
+          return [];
+        }
+      }
+
+      function saveCart(data) {
+        try {
+          localStorage.setItem(CONFIG.cartStorageKey, JSON.stringify(data));
+        } catch (error) {
+          console.error('Error saving cart:', error);
+        }
+      }
+
+      function render() {
+        const cartData = loadCart();
+        
+        if (!itemsEl || !totalEl || !countEl) return;
+
+        if (cartData.length === 0) {
+          itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+          totalEl.textContent = '0.00';
+          countEl.textContent = '0';
+          return;
+        }
+
+        let total = 0;
+        let count = 0;
+
+        itemsEl.innerHTML = cartData.map((item, idx) => {
+          total += item.price * item.qty;
+          count += item.qty;
+          
+          return `
+            <div class="cart-item" role="listitem">
+              <div>
+                <strong>${item.title}</strong><br>
+                <small style="opacity: 0.7">${item.sku}</small>
+              </div>
+              <div class="qty" role="group" aria-label="Quantity controls for ${item.title}">
+                <button class="minus" data-idx="${idx}" aria-label="Decrease quantity">−</button>
+                <span aria-live="polite">${item.qty}</span>
+                <button class="plus" data-idx="${idx}" aria-label="Increase quantity">+</button>
+              </div>
+              <div style="text-align: right; font-weight: 600">${utils.formatPrice(item.price * item.qty)}</div>
+            </div>
+          `;
+        }).join('');
+
+        totalEl.textContent = total.toFixed(2);
+        countEl.textContent = count;
+      }
+
+      function openCart() {
+        cartEl.classList.add('open');
+        cartEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        cartEl.classList.remove('open');
+        cartEl.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function addToCart(sku, price, title) {
+        const cartData = loadCart();
+        const existing = cartData.find(item => item.sku === sku);
+
+        if (existing) {
+          existing.qty++;
+        } else {
+          cartData.push({ sku, price, title, qty: 1 });
+        }
+
+        saveCart(cartData);
+        render();
+        openCart();
+      }
+
+      function updateQuantity(idx, delta) {
+        const cartData = loadCart();
+        
+        if (cartData[idx]) {
+          cartData[idx].qty += delta;
+          
+          if (cartData[idx].qty <= 0) {
+            cartData.splice(idx, 1);
+          }
+        }
+
+        saveCart(cartData);
+        render();
+      }
+
+      function setupEventListeners() {
+        document.body.addEventListener('click', (e) => {
+          const target = e.target;
+
+          // Add to cart
+          if (target.matches('.add-to-cart')) {
+            const card = target.closest('.card');
+            if (card) {
+              const sku = card.dataset.sku;
+              const price = parseFloat(card.dataset.price);
+              const title = card.dataset.title;
+              addToCart(sku, price, title);
+            }
+          }
+
+          // Close cart
+          if (target.matches('.close-cart')) {
+            closeCart();
+          }
+
+          // Update quantity
+          if (target.matches('.plus, .minus')) {
+            const idx = parseInt(target.dataset.idx);
+            const delta = target.matches('.plus') ? 1 : -1;
+            updateQuantity(idx, delta);
+          }
+
+          // Open cart link
+          if (target.closest('a[href="#cart"]')) {
+            e.preventDefault();
+            openCart();
+          }
+        });
+
+        // Close cart on escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && cartEl.classList.contains('open')) {
+            closeCart();
+          }
+        });
+      }
+
+      return { init };
+    })();
+
+    // Application Initialization
+    async function initApp() {
+      try {
+        // Wait for libraries to be available
+        await waitForLibraries();
+        
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        // Initialize modules
+        scrollSystem.init();
+        navTilt.init();
+        backgroundScene.init();
+        cart.init();
+
+        // Set year in footer
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+      } catch (error) {
+        console.error('Error initializing application:', error);
+      }
+    }
+
+    // Wait for DOM and libraries to load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
